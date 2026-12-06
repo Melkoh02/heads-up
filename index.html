@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Heads Up! Party Game</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div id="app" class="app">
@@ -40,6 +40,30 @@
             <span class="category-emoji">🎬</span>
             <span class="category-title">Famous Characters</span>
             <span class="category-desc">Heroes &amp; villains from movies, series &amp; more</span>
+          </button>
+
+          <button class="category-card" type="button" data-category="animals" aria-pressed="false">
+            <span class="category-emoji">🐾</span>
+            <span class="category-title">Animals</span>
+            <span class="category-desc">Wild creatures, pets &amp; ocean life</span>
+          </button>
+
+          <button class="category-card" type="button" data-category="food" aria-pressed="false">
+            <span class="category-emoji">🍕</span>
+            <span class="category-title">Food &amp; Drinks</span>
+            <span class="category-desc">Dishes, snacks, desserts &amp; beverages</span>
+          </button>
+
+          <button class="category-card" type="button" data-category="movies" aria-pressed="false">
+            <span class="category-emoji">🍿</span>
+            <span class="category-title">Movies &amp; TV</span>
+            <span class="category-desc">Blockbusters, classics &amp; binge-worthy shows</span>
+          </button>
+
+          <button class="category-card" type="button" data-category="actions" aria-pressed="false">
+            <span class="category-emoji">🎭</span>
+            <span class="category-title">Act It Out</span>
+            <span class="category-desc">Funny actions &amp; everyday activities</span>
           </button>
         </div>
 
@@ -97,9 +121,13 @@
       </div>
 
       <div class="play-controls">
+        <button id="btn-pass" class="action-zone action-zone--pass" type="button">
+          <span class="action-title">PASS</span>
+          <span class="action-sub">Tap left or tilt up</span>
+        </button>
         <button id="btn-correct" class="action-zone action-zone--correct" type="button">
           <span class="action-title">GOT IT!</span>
-          <span class="action-sub">Tap or tilt down</span>
+          <span class="action-sub">Tap right or tilt down</span>
         </button>
       </div>
     </section>
@@ -124,6 +152,6 @@
     </section>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

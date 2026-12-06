@@ -118,6 +118,146 @@ const CATEGORIES = {
       "Mickey Mouse",
       "Deadpool"
     ]
+  },
+  animals: {
+    label: "Animals",
+    words: [
+      "Penguin",
+      "Octopus",
+      "Kangaroo",
+      "Sloth",
+      "Chameleon",
+      "Flamingo",
+      "Dolphin",
+      "Elephant",
+      "Cheetah",
+      "Platypus",
+      "Hedgehog",
+      "Peacock",
+      "Giraffe",
+      "Polar Bear",
+      "Sea Turtle",
+      "Koala",
+      "Meerkat",
+      "Red Panda",
+      "Owl",
+      "Gorilla",
+      "Narwhal",
+      "Alpaca",
+      "Bald Eagle",
+      "Jellyfish",
+      "Hippopotamus",
+      "Raccoon",
+      "Komodo Dragon",
+      "Capuchin Monkey",
+      "Capybara",
+      "Whale Shark"
+    ]
+  },
+  food: {
+    label: "Food & Drinks",
+    words: [
+      "Pizza",
+      "Sushi",
+      "Tacos",
+      "Croissant",
+      "Avocado Toast",
+      "Ramen",
+      "Ice Cream Sundae",
+      "Espresso",
+      "Cheeseburger",
+      "Pancakes",
+      "Guacamole",
+      "Bubble Tea",
+      "Carbonara",
+      "Chocolate Cake",
+      "French Fries",
+      "Hot Dog",
+      "Nachos",
+      "Milkshake",
+      "Pad Thai",
+      "Donut",
+      "Grilled Cheese",
+      "Lasagna",
+      "Churros",
+      "Smoothie",
+      "Tiramisu",
+      "Falafel",
+      "Burrito",
+      "Popcorn",
+      "Lemonade",
+      "Waffles"
+    ]
+  },
+  movies: {
+    label: "Movies & TV",
+    words: [
+      "Titanic",
+      "Stranger Things",
+      "The Lion King",
+      "Breaking Bad",
+      "Toy Story",
+      "The Office",
+      "Inception",
+      "Friends",
+      "Jurassic Park",
+      "Avatar",
+      "Squid Game",
+      "Game of Thrones",
+      "The Matrix",
+      "Finding Nemo",
+      "Star Wars",
+      "Shrek",
+      "The Simpsons",
+      "Avengers: Endgame",
+      "The Godfather",
+      "Inside Out",
+      "Parks and Recreation",
+      "Interstellar",
+      "Frozen",
+      "The Mandalorian",
+      "Back to the Future",
+      "Spirited Away",
+      "Brooklyn Nine-Nine",
+      "Forrest Gump",
+      "The Dark Knight",
+      "Wednesday"
+    ]
+  },
+  actions: {
+    label: "Act It Out",
+    words: [
+      "Brushing Teeth",
+      "Riding a Rollercoaster",
+      "Walking a Dog",
+      "Taking a Selfie",
+      "Swimming with Sharks",
+      "Flipping Pancakes",
+      "Playing Air Guitar",
+      "Blowing Out Birthday Candles",
+      "Changing a Tire",
+      "Juggling",
+      "Ice Skating",
+      "Sneezing",
+      "Rock Climbing",
+      "Threading a Needle",
+      "Mowing the Lawn",
+      "Surfing",
+      "Walking on the Moon",
+      "Fishing",
+      "Opening a Stuck Jar",
+      "Doing Yoga",
+      "Driving a Race Car",
+      "Washing Dishes",
+      "Eating Spaghetti",
+      "Playing Video Games",
+      "Taking a Penalty Kick",
+      "Parallel Parking",
+      "Hula Hooping",
+      "Building a Snowman",
+      "Bowling a Strike",
+      "Baking a Cake"
+    ]
   }
 };
 
@@ -167,6 +307,7 @@ const els = {
   scoreDisplay: document.getElementById("score-display"),
   wordText: document.getElementById("word-text"),
   feedbackLabel: document.getElementById("feedback-label"),
+  btnPass: document.getElementById("btn-pass"),
   btnCorrect: document.getElementById("btn-correct"),
   btnEndRound: document.getElementById("btn-end-round"),
   resultsCategory: document.getElementById("results-category-label"),
@@ -301,6 +442,7 @@ function renderCountdownNumber(num) {
 }
 
 function beginRound() {
+  clearTimers();
   const category = CATEGORIES[state.selectedCategory];
   state.deck = shuffle(category.words);
   state.deckIndex = 0;
@@ -334,8 +476,8 @@ function beginRound() {
 }
 
 function updateTimerUI() {
-  if (state.roundDuration === 0) {
-    els.timerDisplay.textContent = "∞";
+  if (state.roundDuration <= 0) {
+    els.timerDisplay.textContent = "No Limit";
     els.timerDisplay.classList.remove("is-low");
     els.timerBarTrack.classList.add("is-hidden");
     els.timerBarFill.style.width = "100%";
@@ -516,6 +658,7 @@ els.btnCancelCountdown.addEventListener("click", () => {
   showScreen("setup");
 });
 
+els.btnPass.addEventListener("click", () => handleAnswer(false));
 els.btnCorrect.addEventListener("click", () => handleAnswer(true));
 els.btnEndRound.addEventListener("click", finishRound);
 

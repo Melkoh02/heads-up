@@ -186,12 +186,14 @@ h1 {
 
 .duration-picker {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 
 .pill-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -228,7 +230,11 @@ h1 {
 }
 
 .setup-footer {
+  position: sticky;
+  bottom: 0;
+  padding-top: 10px;
   padding-bottom: 4px;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.96) 72%, transparent);
 }
 
 .btn-start {
@@ -410,9 +416,9 @@ h1 {
 
 .play-controls {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  height: clamp(78px, 16vh, 118px);
+  height: clamp(78px, 18vh, 130px);
 }
 
 .action-zone {
@@ -430,6 +436,11 @@ h1 {
 
 .action-zone:active {
   transform: scale(0.97);
+}
+
+.action-zone--pass {
+  background: rgba(245, 158, 11, 0.92);
+  color: #1c1917;
 }
 
 .action-zone--correct {
