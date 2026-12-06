@@ -50,6 +50,7 @@
               <button class="pill" type="button" data-duration="45">45s</button>
               <button class="pill is-selected" type="button" data-duration="60">60s</button>
               <button class="pill" type="button" data-duration="90">90s</button>
+              <button class="pill" type="button" data-duration="0">No Limit</button>
             </div>
           </div>
 
@@ -86,7 +87,7 @@
         <button id="btn-end-round" class="btn-end" type="button">End</button>
       </div>
 
-      <div class="timer-bar-track" aria-hidden="true">
+      <div class="timer-bar-track" id="timer-bar-track" aria-hidden="true">
         <div class="timer-bar-fill" id="timer-bar-fill"></div>
       </div>
 
@@ -96,13 +97,9 @@
       </div>
 
       <div class="play-controls">
-        <button id="btn-pass" class="action-zone action-zone--pass" type="button">
-          <span class="action-title">PASS</span>
-          <span class="action-sub">Tap left or tilt up</span>
-        </button>
         <button id="btn-correct" class="action-zone action-zone--correct" type="button">
           <span class="action-title">GOT IT!</span>
-          <span class="action-sub">Tap right or tilt down</span>
+          <span class="action-sub">Tap or tilt down</span>
         </button>
       </div>
     </section>
@@ -111,7 +108,7 @@
     <section id="screen-results" class="screen screen--results" aria-label="Round Results">
       <div class="results-card">
         <p class="results-category" id="results-category-label">Famous People</p>
-        <h2 class="results-heading">Time's Up!</h2>
+        <h2 class="results-heading" id="results-heading">Time's Up!</h2>
         <div class="results-score-box">
           <span class="results-score-num" id="results-score">0</span>
           <span class="results-score-label">Guessed Correctly</span>

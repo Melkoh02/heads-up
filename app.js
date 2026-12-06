@@ -162,14 +162,15 @@ const els = {
   countdownCategory: document.getElementById("countdown-category-label"),
   countdownNumber: document.getElementById("countdown-number"),
   timerDisplay: document.getElementById("timer-display"),
+  timerBarTrack: document.getElementById("timer-bar-track"),
   timerBarFill: document.getElementById("timer-bar-fill"),
   scoreDisplay: document.getElementById("score-display"),
   wordText: document.getElementById("word-text"),
   feedbackLabel: document.getElementById("feedback-label"),
-  btnPass: document.getElementById("btn-pass"),
   btnCorrect: document.getElementById("btn-correct"),
   btnEndRound: document.getElementById("btn-end-round"),
   resultsCategory: document.getElementById("results-category-label"),
+  resultsHeading: document.getElementById("results-heading"),
   resultsScore: document.getElementById("results-score"),
   resultsList: document.getElementById("results-list"),
   btnPlayAgain: document.getElementById("btn-play-again"),
@@ -318,19 +319,30 @@ function beginRound() {
   showScreen("play");
   playBeep("go");
 
-  state.roundTimerId = setInterval(() => {
-    state.timeLeft -= 1;
-    updateTimerUI();
-    if (state.timeLeft <= 5 && state.timeLeft > 0) {
-      playBeep("tick");
-    }
-    if (state.timeLeft <= 0) {
-      finishRound();
-    }
-  }, 1000);
+  if (state.roundDuration > 0) {
+    state.roundTimerId = setInterval(() => {
+      state.timeLeft -= 1;
+      updateTimerUI();
+      if (state.timeLeft <= 5 && state.timeLeft > 0) {
+        playBeep("tick");
+      }
+      if (state.timeLeft <= 0) {
+        finishRound();
+      }
+    }, 1000);
+  }
 }
 
 function updateTimerUI() {
+  if (state.roundDuration === 0) {
+    els.timerDisplay.textContent = "∞";
+    els.timerDisplay.classList.remove("is-low");
+    els.timerBarTrack.classList.add("is-hidden");
+    els.timerBarFill.style.width = "100%";
+    return;
+  }
+
+  els.timerBarTrack.classList.remove("is-hidden");
   els.timerDisplay.textContent = Math.max(0, state.timeLeft);
   els.timerDisplay.classList.toggle("is-low", state.timeLeft <= 10);
   const pct = Math.max(0, (state.timeLeft / state.roundDuration) * 100);
@@ -387,6 +399,8 @@ function finishRound() {
   playBeep("end");
 
   const category = CATEGORIES[state.selectedCategory];
+  const expired = state.roundDuration > 0 && state.timeLeft <= 0;
+  els.resultsHeading.textContent = expired ? "Time's Up!" : "Round Complete!";
   els.resultsCategory.textContent = category.label;
   els.resultsScore.textContent = String(state.score);
   els.resultsList.innerHTML = "";
@@ -502,7 +516,6 @@ els.btnCancelCountdown.addEventListener("click", () => {
   showScreen("setup");
 });
 
-els.btnPass.addEventListener("click", () => handleAnswer(false));
 els.btnCorrect.addEventListener("click", () => handleAnswer(true));
 els.btnEndRound.addEventListener("click", finishRound);
 

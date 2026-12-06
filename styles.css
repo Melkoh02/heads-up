@@ -362,6 +362,10 @@ h1 {
   overflow: hidden;
 }
 
+.timer-bar-track.is-hidden {
+  visibility: hidden;
+}
+
 .timer-bar-fill {
   width: 100%;
   height: 100%;
@@ -406,9 +410,9 @@ h1 {
 
 .play-controls {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
-  height: clamp(78px, 18vh, 130px);
+  height: clamp(78px, 16vh, 118px);
 }
 
 .action-zone {
@@ -426,11 +430,6 @@ h1 {
 
 .action-zone:active {
   transform: scale(0.97);
-}
-
-.action-zone--pass {
-  background: rgba(245, 158, 11, 0.92);
-  color: #1c1917;
 }
 
 .action-zone--correct {
