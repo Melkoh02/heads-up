@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Heads Up! Party Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Setup Screen -->
+    <section id="screen-setup" class="screen screen--active" aria-label="Game Setup">
+      <header class="setup-header">
+        <div class="brand">
+          <span class="brand-badge">PARTY GAME</span>
+          <h1>Heads Up!</h1>
+          <p class="subtitle">Pick a deck, tap Start, and place the phone on your forehead.</p>
+        </div>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Sound On">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </header>
+
+      <main class="setup-main">
+        <div class="section-label">Choose a Category</div>
+        <div class="category-grid" role="radiogroup" aria-label="Categories">
+          <button class="category-card is-selected" type="button" data-category="people" aria-pressed="true">
+            <span class="category-emoji">🌟</span>
+            <span class="category-title">Famous People</span>
+            <span class="category-desc">Actors, musicians, icons &amp; historical figures</span>
+          </button>
+
+          <button class="category-card" type="button" data-category="places" aria-pressed="false">
+            <span class="category-emoji">🗺️</span>
+            <span class="category-title">Famous Places</span>
+            <span class="category-desc">Landmarks, cities &amp; iconic destinations</span>
+          </button>
+
+          <button class="category-card" type="button" data-category="characters" aria-pressed="false">
+            <span class="category-emoji">🎬</span>
+            <span class="category-title">Famous Characters</span>
+            <span class="category-desc">Heroes &amp; villains from movies, series &amp; more</span>
+          </button>
+        </div>
+
+        <div class="options-row">
+          <div class="duration-picker">
+            <span class="section-label">Round Time</span>
+            <div class="pill-group" role="group" aria-label="Round duration">
+              <button class="pill" type="button" data-duration="45">45s</button>
+              <button class="pill is-selected" type="button" data-duration="60">60s</button>
+              <button class="pill" type="button" data-duration="90">90s</button>
+            </div>
+          </div>
+
+          <label class="toggle-option" for="toggle-tilt">
+            <input id="toggle-tilt" type="checkbox" checked />
+            <span>Use phone tilt (Down = Got it, Up = Pass)</span>
+          </label>
+        </div>
+      </main>
+
+      <footer class="setup-footer">
+        <button id="btn-start" class="btn-start" type="button">
+          Start Game
+        </button>
+      </footer>
+    </section>
+
+    <!-- Countdown Screen -->
+    <section id="screen-countdown" class="screen screen--countdown" aria-label="Get Ready Countdown">
+      <div class="countdown-content">
+        <p class="countdown-category" id="countdown-category-label">Famous People</p>
+        <h2 class="countdown-instruction">Put the phone on your forehead!</h2>
+        <div class="countdown-number" id="countdown-number" aria-live="assertive">5</div>
+        <p class="countdown-hint">Word appears when timer hits zero</p>
+        <button id="btn-cancel-countdown" class="btn-ghost" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Gameplay Screen -->
+    <section id="screen-play" class="screen screen--play" aria-label="Gameplay">
+      <div class="play-topbar">
+        <div class="timer-pill" id="timer-display">60</div>
+        <div class="score-pill">Score: <span id="score-display">0</span></div>
+        <button id="btn-end-round" class="btn-end" type="button">End</button>
+      </div>
+
+      <div class="timer-bar-track" aria-hidden="true">
+        <div class="timer-bar-fill" id="timer-bar-fill"></div>
+      </div>
+
+      <div class="word-stage" id="word-stage">
+        <div class="feedback-label" id="feedback-label"></div>
+        <div class="word-card" id="word-text" aria-live="polite">Ready</div>
+      </div>
+
+      <div class="play-controls">
+        <button id="btn-pass" class="action-zone action-zone--pass" type="button">
+          <span class="action-title">PASS</span>
+          <span class="action-sub">Tap left or tilt up</span>
+        </button>
+        <button id="btn-correct" class="action-zone action-zone--correct" type="button">
+          <span class="action-title">GOT IT!</span>
+          <span class="action-sub">Tap right or tilt down</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="screen-results" class="screen screen--results" aria-label="Round Results">
+      <div class="results-card">
+        <p class="results-category" id="results-category-label">Famous People</p>
+        <h2 class="results-heading">Time's Up!</h2>
+        <div class="results-score-box">
+          <span class="results-score-num" id="results-score">0</span>
+          <span class="results-score-label">Guessed Correctly</span>
+        </div>
+
+        <ul class="results-list" id="results-list" aria-label="Words from this round"></ul>
+
+        <div class="results-actions">
+          <button id="btn-play-again" class="btn-start" type="button">Play Again</button>
+          <button id="btn-change-category" class="btn-secondary" type="button">Change Category</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
