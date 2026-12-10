@@ -1,269 +1,19 @@
-const CATEGORIES = {
-  people: {
-    label: "Famous People",
-    words: [
-      "Taylor Swift",
-      "Albert Einstein",
-      "Lionel Messi",
-      "Beyonce",
-      "Leonardo DiCaprio",
-      "Marie Curie",
-      "Cristiano Ronaldo",
-      "Rihanna",
-      "Keanu Reeves",
-      "Serena Williams",
-      "Michael Jackson",
-      "Frida Kahlo",
-      "Dwayne Johnson",
-      "Oprah Winfrey",
-      "Elvis Presley",
-      "Shakira",
-      "Tom Hanks",
-      "Nikola Tesla",
-      "Lady Gaga",
-      "Usain Bolt",
-      "Marilyn Monroe",
-      "LeBron James",
-      "Adele",
-      "Jackie Chan",
-      "Billie Eilish",
-      "Cleopatra",
-      "Freddie Mercury",
-      "Zendaya",
-      "Barack Obama",
-      "Bruno Mars",
-      "Will Smith",
-      "Audrey Hepburn",
-      "Stephen Hawking",
-      "Emma Stone",
-      "Bob Marley"
-    ]
-  },
-  places: {
-    label: "Famous Places",
-    words: [
-      "Eiffel Tower",
-      "Great Wall of China",
-      "Taj Mahal",
-      "Statue of Liberty",
-      "Machu Picchu",
-      "Colosseum",
-      "Times Square",
-      "Pyramids of Giza",
-      "Sydney Opera House",
-      "Grand Canyon",
-      "Santorini",
-      "Mount Everest",
-      "Big Ben",
-      "Golden Gate Bridge",
-      "Tokyo",
-      "Venice",
-      "Niagara Falls",
-      "Christ the Redeemer",
-      "Stonehenge",
-      "Hollywood Sign",
-      "Disneyland",
-      "Petra",
-      "Sahara Desert",
-      "Amazon Rainforest",
-      "Louvre Museum",
-      "Burj Khalifa",
-      "Acropolis of Athens",
-      "Central Park",
-      "Mount Fuji",
-      "Las Vegas Strip",
-      "Antarctica",
-      "Sagrada Familia",
-      "Easter Island",
-      "Buckingham Palace",
-      "Northern Lights"
-    ]
-  },
-  characters: {
-    label: "Famous Characters",
-    words: [
-      "Spider-Man",
-      "Darth Vader",
-      "Harry Potter",
-      "Sherlock Holmes",
-      "Elsa",
-      "Batman",
-      "Homer Simpson",
-      "Walter White",
-      "Shrek",
-      "Wonder Woman",
-      "Goku",
-      "Barbie",
-      "Luke Skywalker",
-      "Mario",
-      "SpongeBob SquarePants",
-      "Iron Man",
-      "Hermione Granger",
-      "The Joker",
-      "Pikachu",
-      "Jack Sparrow",
-      "Gandalf",
-      "Wednesday Addams",
-      "Simba",
-      "Indiana Jones",
-      "Michael Scott",
-      "Yoda",
-      "Buzz Lightyear",
-      "James Bond",
-      "Sonic the Hedgehog",
-      "Daenerys Targaryen",
-      "Scooby-Doo",
-      "Thanos",
-      "Eleven",
-      "Mickey Mouse",
-      "Deadpool"
-    ]
-  },
-  animals: {
-    label: "Animals",
-    words: [
-      "Penguin",
-      "Octopus",
-      "Kangaroo",
-      "Sloth",
-      "Chameleon",
-      "Flamingo",
-      "Dolphin",
-      "Elephant",
-      "Cheetah",
-      "Platypus",
-      "Hedgehog",
-      "Peacock",
-      "Giraffe",
-      "Polar Bear",
-      "Sea Turtle",
-      "Koala",
-      "Meerkat",
-      "Red Panda",
-      "Owl",
-      "Gorilla",
-      "Narwhal",
-      "Alpaca",
-      "Bald Eagle",
-      "Jellyfish",
-      "Hippopotamus",
-      "Raccoon",
-      "Komodo Dragon",
-      "Capuchin Monkey",
-      "Capybara",
-      "Whale Shark"
-    ]
-  },
-  food: {
-    label: "Food & Drinks",
-    words: [
-      "Pizza",
-      "Sushi",
-      "Tacos",
-      "Croissant",
-      "Avocado Toast",
-      "Ramen",
-      "Ice Cream Sundae",
-      "Espresso",
-      "Cheeseburger",
-      "Pancakes",
-      "Guacamole",
-      "Bubble Tea",
-      "Carbonara",
-      "Chocolate Cake",
-      "French Fries",
-      "Hot Dog",
-      "Nachos",
-      "Milkshake",
-      "Pad Thai",
-      "Donut",
-      "Grilled Cheese",
-      "Lasagna",
-      "Churros",
-      "Smoothie",
-      "Tiramisu",
-      "Falafel",
-      "Burrito",
-      "Popcorn",
-      "Lemonade",
-      "Waffles"
-    ]
-  },
-  movies: {
-    label: "Movies & TV",
-    words: [
-      "Titanic",
-      "Stranger Things",
-      "The Lion King",
-      "Breaking Bad",
-      "Toy Story",
-      "The Office",
-      "Inception",
-      "Friends",
-      "Jurassic Park",
-      "Avatar",
-      "Squid Game",
-      "Game of Thrones",
-      "The Matrix",
-      "Finding Nemo",
-      "Star Wars",
-      "Shrek",
-      "The Simpsons",
-      "Avengers: Endgame",
-      "The Godfather",
-      "Inside Out",
-      "Parks and Recreation",
-      "Interstellar",
-      "Frozen",
-      "The Mandalorian",
-      "Back to the Future",
-      "Spirited Away",
-      "Brooklyn Nine-Nine",
-      "Forrest Gump",
-      "The Dark Knight",
-      "Wednesday"
-    ]
-  },
-  actions: {
-    label: "Act It Out",
-    words: [
-      "Brushing Teeth",
-      "Riding a Rollercoaster",
-      "Walking a Dog",
-      "Taking a Selfie",
-      "Swimming with Sharks",
-      "Flipping Pancakes",
-      "Playing Air Guitar",
-      "Blowing Out Birthday Candles",
-      "Changing a Tire",
-      "Juggling",
-      "Ice Skating",
-      "Sneezing",
-      "Rock Climbing",
-      "Threading a Needle",
-      "Mowing the Lawn",
-      "Surfing",
-      "Walking on the Moon",
-      "Fishing",
-      "Opening a Stuck Jar",
-      "Doing Yoga",
-      "Driving a Race Car",
-      "Washing Dishes",
-      "Eating Spaghetti",
-      "Playing Video Games",
-      "Taking a Penalty Kick",
-      "Parallel Parking",
-      "Hula Hooping",
-      "Building a Snowman",
-      "Bowling a Strike",
-      "Baking a Cake"
-    ]
-  }
-};
-
 const PREP_SECONDS = 5;
+const STORAGE_LANG_KEY = "heads-up-lang";
+
+function detectInitialLanguage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_LANG_KEY);
+    if (saved && UI_STRINGS[saved]) return saved;
+  } catch {
+    // Ignore storage access failures
+  }
+  const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  return UI_STRINGS[browserLang] ? browserLang : "en";
+}
 
 const state = {
+  lang: detectInitialLanguage(),
   selectedCategory: "people",
   roundDuration: 60,
   soundEnabled: true,
@@ -292,7 +42,8 @@ const screens = {
 };
 
 const els = {
-  categoryCards: document.querySelectorAll(".category-card"),
+  langSelect: document.getElementById("lang-select"),
+  categoryGrid: document.getElementById("category-grid"),
   durationPills: document.querySelectorAll(".pill[data-duration]"),
   toggleTilt: document.getElementById("toggle-tilt"),
   btnSound: document.getElementById("btn-sound"),
@@ -317,6 +68,87 @@ const els = {
   btnPlayAgain: document.getElementById("btn-play-again"),
   btnChangeCategory: document.getElementById("btn-change-category")
 };
+
+function t(key) {
+  const strings = UI_STRINGS[state.lang] || UI_STRINGS.en;
+  return strings[key] || UI_STRINGS.en[key] || key;
+}
+
+function getCategoryLabel(categoryKey) {
+  const category = CATEGORIES[categoryKey];
+  return category.labels[state.lang] || category.labels.en;
+}
+
+function getCategoryDescription(categoryKey) {
+  const category = CATEGORIES[categoryKey];
+  return category.descriptions[state.lang] || category.descriptions.en;
+}
+
+function getCategoryWords(categoryKey) {
+  const category = CATEGORIES[categoryKey];
+  return category.words[state.lang] || category.words.en;
+}
+
+function renderLanguageOptions() {
+  els.langSelect.innerHTML = "";
+  LANGUAGES.forEach((lang) => {
+    const option = document.createElement("option");
+    option.value = lang.code;
+    option.textContent = `${lang.flag} ${lang.label}`;
+    option.selected = lang.code === state.lang;
+    els.langSelect.appendChild(option);
+  });
+}
+
+function renderCategories() {
+  els.categoryGrid.innerHTML = "";
+  Object.entries(CATEGORIES).forEach(([key, category]) => {
+    const btn = document.createElement("button");
+    const isSelected = key === state.selectedCategory;
+    btn.className = `category-card${isSelected ? " is-selected" : ""}`;
+    btn.type = "button";
+    btn.dataset.category = key;
+    btn.setAttribute("aria-pressed", String(isSelected));
+
+    const emoji = document.createElement("span");
+    emoji.className = "category-emoji";
+    emoji.textContent = category.emoji;
+
+    const title = document.createElement("span");
+    title.className = "category-title";
+    title.textContent = getCategoryLabel(key);
+
+    const desc = document.createElement("span");
+    desc.className = "category-desc";
+    desc.textContent = getCategoryDescription(key);
+
+    btn.append(emoji, title, desc);
+    btn.addEventListener("click", () => {
+      state.selectedCategory = key;
+      els.categoryGrid.querySelectorAll(".category-card").forEach((card) => {
+        const active = card === btn;
+        card.classList.toggle("is-selected", active);
+        card.setAttribute("aria-pressed", String(active));
+      });
+    });
+
+    els.categoryGrid.appendChild(btn);
+  });
+}
+
+function applyTranslations() {
+  const langMeta = LANGUAGES.find((item) => item.code === state.lang) || LANGUAGES[0];
+  document.documentElement.lang = langMeta.code;
+  document.documentElement.dir = langMeta.dir;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    el.textContent = t(key);
+  });
+
+  els.btnSound.title = state.soundEnabled ? t("soundOn") : t("soundOff");
+  renderCategories();
+}
 
 function showScreen(name) {
   state.phase = name;
@@ -413,8 +245,7 @@ function startCountdown() {
   ensureAudioContext();
   requestTiltPermissionIfNeeded();
 
-  const category = CATEGORIES[state.selectedCategory];
-  els.countdownCategory.textContent = category.label;
+  els.countdownCategory.textContent = getCategoryLabel(state.selectedCategory);
 
   state.prepLeft = PREP_SECONDS;
   renderCountdownNumber(state.prepLeft);
@@ -443,8 +274,7 @@ function renderCountdownNumber(num) {
 
 function beginRound() {
   clearTimers();
-  const category = CATEGORIES[state.selectedCategory];
-  state.deck = shuffle(category.words);
+  state.deck = shuffle(getCategoryWords(state.selectedCategory));
   state.deckIndex = 0;
   state.history = [];
   state.score = 0;
@@ -477,7 +307,7 @@ function beginRound() {
 
 function updateTimerUI() {
   if (state.roundDuration <= 0) {
-    els.timerDisplay.textContent = "No Limit";
+    els.timerDisplay.textContent = t("noLimit");
     els.timerDisplay.classList.remove("is-low");
     els.timerBarTrack.classList.add("is-hidden");
     els.timerBarFill.style.width = "100%";
@@ -493,7 +323,7 @@ function updateTimerUI() {
 
 function nextWord() {
   if (state.deckIndex >= state.deck.length) {
-    state.deck = shuffle(CATEGORIES[state.selectedCategory].words);
+    state.deck = shuffle(getCategoryWords(state.selectedCategory));
     state.deckIndex = 0;
   }
   state.currentWord = state.deck[state.deckIndex];
@@ -527,7 +357,7 @@ function flashStage(correct) {
   clearTimeout(state.feedbackTimeoutId);
   screens.play.classList.remove("flash-correct", "flash-pass");
   screens.play.classList.add(correct ? "flash-correct" : "flash-pass");
-  els.feedbackLabel.textContent = correct ? "GOT IT!" : "PASS";
+  els.feedbackLabel.textContent = correct ? t("gotIt") : t("pass");
   els.feedbackLabel.classList.add("is-visible");
 
   state.feedbackTimeoutId = setTimeout(() => {
@@ -540,17 +370,16 @@ function finishRound() {
   clearTimers();
   playBeep("end");
 
-  const category = CATEGORIES[state.selectedCategory];
   const expired = state.roundDuration > 0 && state.timeLeft <= 0;
-  els.resultsHeading.textContent = expired ? "Time's Up!" : "Round Complete!";
-  els.resultsCategory.textContent = category.label;
+  els.resultsHeading.textContent = expired ? t("timesUp") : t("roundComplete");
+  els.resultsCategory.textContent = getCategoryLabel(state.selectedCategory);
   els.resultsScore.textContent = String(state.score);
   els.resultsList.innerHTML = "";
 
   if (state.history.length === 0) {
     const empty = document.createElement("li");
     empty.className = "results-item results-item--pass";
-    empty.textContent = "No words answered this round.";
+    empty.textContent = t("noWords");
     els.resultsList.appendChild(empty);
   } else {
     state.history.forEach((entry) => {
@@ -566,7 +395,7 @@ function finishRound() {
       badge.className = `results-badge ${
         entry.correct ? "results-badge--correct" : "results-badge--pass"
       }`;
-      badge.textContent = entry.correct ? "GOT IT" : "PASSED";
+      badge.textContent = entry.correct ? t("gotItBadge") : t("passedBadge");
 
       li.append(wordSpan, badge);
       els.resultsList.appendChild(li);
@@ -582,8 +411,6 @@ function handleOrientation(event) {
   const beta = event.beta;
   if (gamma === null && beta === null) return;
 
-  // When phone is held sideways (landscape) on forehead:
-  // gamma approaches ~ +/-90 when upright; tilting forward/down or backward/up shifts gamma.
   const isLandscape = window.innerWidth > window.innerHeight;
   const angle = isLandscape ? gamma : beta;
   if (angle === null) return;
@@ -591,7 +418,6 @@ function handleOrientation(event) {
   if (!state.tiltLocked) {
     if (isLandscape) {
       if (angle > -35 && angle < 35) return;
-      // In landscape on forehead, facing away: tilting head down brings screen face-down
       if (angle < -115 || (angle > 35 && angle < 65)) {
         state.tiltLocked = true;
         handleAnswer(true);
@@ -600,7 +426,6 @@ function handleOrientation(event) {
         handleAnswer(false);
       }
     } else {
-      // Portrait on forehead: upright beta is ~90; tilt forward > 125 = Got it, tilt back < 55 = Pass
       if (angle > 128) {
         state.tiltLocked = true;
         handleAnswer(true);
@@ -610,7 +435,6 @@ function handleOrientation(event) {
       }
     }
   } else {
-    // Unlock once user returns phone near vertical forehead position
     if (isLandscape) {
       if (Math.abs(angle) >= 72 && Math.abs(angle) <= 108) {
         state.tiltLocked = false;
@@ -622,15 +446,14 @@ function handleOrientation(event) {
 }
 
 // Event Listeners
-els.categoryCards.forEach((card) => {
-  card.addEventListener("click", () => {
-    state.selectedCategory = card.dataset.category;
-    els.categoryCards.forEach((c) => {
-      const active = c === card;
-      c.classList.toggle("is-selected", active);
-      c.setAttribute("aria-pressed", String(active));
-    });
-  });
+els.langSelect.addEventListener("change", () => {
+  state.lang = els.langSelect.value;
+  try {
+    localStorage.setItem(STORAGE_LANG_KEY, state.lang);
+  } catch {
+    // Ignore storage access failures
+  }
+  applyTranslations();
 });
 
 els.durationPills.forEach((pill) => {
@@ -649,7 +472,7 @@ els.toggleTilt.addEventListener("change", () => {
 els.btnSound.addEventListener("click", () => {
   state.soundEnabled = !state.soundEnabled;
   els.soundIcon.textContent = state.soundEnabled ? "🔊" : "🔇";
-  els.btnSound.title = state.soundEnabled ? "Sound On" : "Sound Off";
+  els.btnSound.title = state.soundEnabled ? t("soundOn") : t("soundOff");
 });
 
 els.btnStart.addEventListener("click", startCountdown);
@@ -678,3 +501,7 @@ window.addEventListener("keydown", (event) => {
     finishRound();
   }
 });
+
+// Initialize UI
+renderLanguageOptions();
+applyTranslations();
