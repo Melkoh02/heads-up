@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] - 2027-01-02
+
+### Fixed
+
+- The app icon, the browser tab and the app menu show the word card on the forehead.
+- Phones that crop the app icon to a circle no longer cut off its edges.
+
 ## [1.6.0] - 2027-01-02
 
 ### Added
@@ -98,6 +105,7 @@ First versioned release. The site is now a games hub at [games.melkoh.dev](https
 - Tilting to answer now works whichever way round the phone is held.
 - Raising the phone at the start of a round no longer counts as an answer.
 
+[1.6.1]: https://github.com/Melkoh02/games/releases/tag/v1.6.1
 [1.6.0]: https://github.com/Melkoh02/games/releases/tag/v1.6.0
 [1.5.1]: https://github.com/Melkoh02/games/releases/tag/v1.5.1
 [1.5.0]: https://github.com/Melkoh02/games/releases/tag/v1.5.0
